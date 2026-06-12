@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============ PAKETIN DESIGN TOKENS ============ */
+:root {
+  --blue-50: #EEF2FF;
+  --blue-400: #5E73FF;
+  --blue-500: #3551E5;
+  --blue-600: #2A40C7;
+  --blue-700: #21339E;
+  --lime-100: #ECFCCB;
+  --lime-300: #C8F23C;
+  --lime-400: #B4E018;
+  --lime-600: #74910C;
+  --coral-100: #FFDED9;
+  --coral-400: #FF6B5E;
+  --coral-500: #ED4636;
+  --coral-600: #C7301F;
+  --ink-0: #fff;
+  --ink-50: #F4F6FB;
+  --ink-100: #EAEDF5;
+  --ink-200: #D7DCEA;
+  --ink-300: #B9C0D6;
+  --ink-400: #8A93B0;
+  --ink-500: #626C8C;
+  --ink-600: #454E6B;
+  --ink-700: #2E3550;
+  --ink-900: #0E1226;
+  --success-soft: #E2F7EC;
+  --success: #18A86B;
+  --success-ink: #0C6B43;
+  --warning-soft: #FFF3DA;
+  --warning: #E5A21E;
+  --warning-ink: #8A5E07;
+  --danger-soft: #FFE6E2;
+  --danger: #E5402E;
+  --brand: var(--blue-500);
+  --page: var(--ink-50);
+  --card: var(--ink-0);
+  --text-strong: var(--ink-900);
+  --text-body: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-400);
+  --border: var(--ink-200);
+  --border-subtle: var(--ink-100);
+  --grad-brand: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  --grad-signal: linear-gradient(120deg, var(--blue-600), var(--blue-400) 60%, var(--lime-300) 130%);
+  --grad-promo: linear-gradient(135deg, var(--coral-400), var(--coral-600));
+  --sh-sm: 0 2px 8px rgba(20,30,86,.07);
+  --sh-md: 0 8px 24px rgba(20,30,86,.09);
+  --sh-lg: 0 16px 40px rgba(20,30,86,.12);
+  --sh-xl: 0 28px 64px rgba(20,30,86,.16);
+  --sh-brand: 0 12px 28px rgba(53,81,229,.30);
+  --sh-accent: 0 10px 24px rgba(180,224,24,.35);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+
+  /* Tailwind shadcn overrides */
+  --background: var(--ink-0);
+  --foreground: var(--ink-900);
+  --card: var(--ink-0);
+  --card-foreground: var(--ink-900);
+  --popover: var(--ink-0);
+  --popover-foreground: var(--ink-900);
+  --primary: var(--blue-500);
+  --primary-foreground: #fff;
+  --secondary: var(--ink-100);
+  --secondary-foreground: var(--ink-900);
+  --muted: var(--ink-50);
+  --muted-foreground: var(--ink-500);
+  --accent: var(--ink-100);
+  --accent-foreground: var(--ink-900);
+  --destructive: var(--coral-500);
+  --border: var(--ink-200);
+  --input: var(--ink-200);
+  --ring: var(--blue-400);
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-body);
+    background: var(--page);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4 {
+    color: var(--text-strong);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ============ CHECKOUT SHEET ANIMATION ============ */
+@keyframes sheet-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.sheet-animate {
+  animation: sheet-slide-in 0.32s cubic-bezier(.22,1,.36,1);
+}
+
+/* ============ SUCCESS ICON POP ANIMATION ============ */
+@keyframes success-pop {
+  0% { transform: scale(.4); opacity: 0; }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.success-pop {
+  animation: success-pop 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ============ HERO QUOTA BAR ============ */
+.quota-bar {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.22);
+  overflow: hidden;
+}
+.quota-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lime-300);
+}
+
+/* ============ TNUM ============ */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
